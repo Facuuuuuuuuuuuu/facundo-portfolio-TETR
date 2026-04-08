@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Facundo Suñe Aimaretti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0C0B;
+  --bg2:#141412;
+  --bg3:#1C1C1A;
+  --line:#2A2A27;
+  --ink:#F2EFE6;
+  --muted:#7A7870;
+  --dim:#3A3A37;
+  --accent:#D4FF47;
+  --accent2:#FF6B35;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Syne',system-ui,sans-serif;
+  --mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:none;
+}
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--accent);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.15s,width 0.25s,height 0.25s,background 0.25s;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(212,255,71,0.35);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width 0.25s,height 0.25s,border-color 0.25s;
+}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:60px;
+  border-bottom:1px solid var(--line);
+  background:rgba(12,12,11,0.85);
+  backdrop-filter:blur(12px);
+}
+.nav-logo{font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:0.12em;text-transform:uppercase}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+#hero{
+  min-height:100vh;display:flex;align-items:flex-end;
+  padding:0 48px 64px;padding-top:60px;
+  position:relative;overflow:hidden;
+}
+.hero-bg-text{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--sans);font-weight:800;font-size:clamp(100px,18vw,240px);
+  letter-spacing:-0.04em;color:transparent;
+  -webkit-text-stroke:1px var(--dim);
+  white-space:nowrap;pointer-events:none;user-select:none;opacity:0.5;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:48px;width:100%;z-index:1}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  letter-spacing:0.06em;margin-bottom:32px;
+  border:1px solid var(--line);padding:6px 14px;border-radius:4px;
+}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.5s infinite}
+h1{
+  font-family:var(--serif);font-size:clamp(56px,7.5vw,100px);
+  font-weight:400;line-height:0.95;letter-spacing:-0.02em;margin-bottom:40px;
+}
+h1 span{color:var(--muted);font-style:italic}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--accent);color:#0C0C0B;
+  font-family:var(--sans);font-size:12px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:14px 28px;border-radius:4px;text-decoration:none;
+  transition:transform 0.2s,background 0.2s;
+}
+.hero-cta:hover{transform:translateY(-2px);background:#c5f000}
+.hero-cta-arrow{font-size:16px;transition:transform 0.2s}
+.hero-cta:hover .hero-cta-arrow{transform:translateX(4px)}
+.hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:32px}
+.hero-desc{font-size:17px;line-height:1.7;color:var(--muted);text-align:right;max-width:380px}
+.hero-desc strong{color:var(--ink);font-weight:500}
+.hero-stats{
+  display:flex;flex-direction:column;gap:0;
+  border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:240px;
+}
+.hero-stat{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid var(--line);font-size:13px;
+}
+.hero-stat:last-child{border-bottom:none}
+.hero-stat-val{font-family:var(--mono);font-size:20px;color:var(--accent);font-weight:400}
+.hero-stat-label{color:var(--muted);font-size:11px;letter-spacing:0.04em}
+.marquee-wrap{
+  background:var(--accent);color:#0C0C0B;padding:14px 0;overflow:hidden;
+  font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+}
+.marquee-inner{display:flex;white-space:nowrap;animation:marquee 18s linear infinite}
+.marquee-inner span{padding:0 32px}
+.marquee-sep{opacity:0.4;margin:0 8px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:100px 48px;border-top:1px solid var(--line)}
+.s-label{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:64px;
+}
+.s-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.s-num{color:var(--accent)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-title{
+  font-family:var(--serif);font-size:clamp(40px,5vw,68px);
+  font-weight:400;line-height:1.05;letter-spacing:-0.02em;margin-bottom:40px;
+}
+.about-title em{font-style:italic;color:var(--muted)}
+.about-body p{color:var(--muted);margin-bottom:20px;font-size:16px;line-height:1.8}
+.about-body p strong{color:var(--ink);font-weight:500}
+.about-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.pill{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  border:1px solid var(--line);padding:8px 14px;border-radius:4px;
+  letter-spacing:0.04em;transition:border-color 0.2s,color 0.2s;
+}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.about-visual{display:flex;flex-direction:column;gap:16px}
+.map-box{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;height:260px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.map-box svg{width:100%;height:100%;opacity:0.4}
+.location-pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pin-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px rgba(212,255,71,0.2),0 0 0 8px rgba(212,255,71,0.08);
+  animation:ping 2s ease-in-out infinite;
+}
+@keyframes ping{
+  0%,100%{box-shadow:0 0 0 4px rgba(212,255,71,0.2),0 0 0 8px rgba(212,255,71,0.08)}
+  50%{box-shadow:0 0 0 8px rgba(212,255,71,0.15),0 0 0 16px rgba(212,255,71,0.05)}
+}
+.pin-label{
+  font-family:var(--mono);font-size:10px;color:var(--accent);
+  background:rgba(12,12,11,0.85);padding:3px 8px;border-radius:4px;
+  border:1px solid rgba(212,255,71,0.3);white-space:nowrap;
+}
+.pin-label-orange{color:var(--accent2);border-color:rgba(255,107,53,0.3)}
+.big-number-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.big-num-cell{background:var(--bg2);padding:28px 24px}
+.big-num{font-family:var(--sans);font-weight:800;font-size:44px;color:var(--ink);line-height:1;margin-bottom:6px}
+.big-num-label{font-size:12px;color:var(--muted);letter-spacing:0.04em}
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{
+  display:grid;grid-template-columns:80px 1fr 1fr;
+  padding:52px 0;border-bottom:1px solid var(--line);
+  transition:background 0.3s;
+}
+.exp-item:hover{background:rgba(255,255,255,0.015)}
+.exp-item:first-child{border-top:1px solid var(--line)}
+.exp-idx{font-family:var(--mono);font-size:12px;color:var(--dim);padding-top:4px}
+.exp-role{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.1;letter-spacing:-0.01em;margin-bottom:8px}
+.exp-org{font-size:13px;color:var(--muted);margin-bottom:20px}
+.exp-tag-row{display:flex;gap:8px;flex-wrap:wrap}
+.exp-tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;padding:4px 10px;border-radius:4px;
+  border:1px solid var(--line);color:var(--muted);
+}
+.exp-tag.highlight{background:rgba(212,255,71,0.08);border-color:rgba(212,255,71,0.3);color:var(--accent)}
+.exp-right{padding-left:40px}
+.exp-body p{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:14px}
+.exp-body p:last-child{margin-bottom:0}
+.exp-body strong{color:var(--ink);font-weight:500}
+.projects-intro{
+  font-family:var(--serif);font-style:italic;
+  font-size:22px;color:var(--muted);line-height:1.55;max-width:640px;margin-bottom:64px;
+}
+.project-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.project-card{
+  background:var(--bg2);padding:40px;position:relative;overflow:hidden;transition:background 0.3s;
+}
+.project-card:hover{background:var(--bg3)}
+.project-card.full{grid-column:span 2}
+.project-card-accent{position:absolute;top:0;left:0;right:0;height:2px;background:var(--line);transition:background 0.3s}
+.project-card:hover .project-card-accent{background:var(--accent)}
+.project-card.wip .project-card-accent{background:rgba(212,255,71,0.4)}
+.project-status-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;padding:4px 10px;border-radius:100px;margin-bottom:24px;
+}
+.badge-wip{background:rgba(212,255,71,0.1);color:var(--accent);border:1px solid rgba(212,255,71,0.25)}
+.badge-learned{background:rgba(122,120,112,0.15);color:var(--muted);border:1px solid var(--line)}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 2s infinite}
+.project-name{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.1;letter-spacing:-0.01em;margin-bottom:18px}
+.project-body{font-size:14.5px;color:var(--muted);line-height:1.75}
+.project-body p{margin-bottom:12px}
+.project-body p:last-child{margin-bottom:0}
+.project-body strong{color:var(--ink);font-weight:500}
+.learning-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.learning-title{
+  font-family:var(--serif);font-size:clamp(38px,4.5vw,60px);
+  font-weight:400;line-height:1.05;letter-spacing:-0.02em;margin-bottom:36px;
+}
+.learning-title em{font-style:italic;color:var(--muted)}
+.learning-left p{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:18px}
+.learning-left p strong{color:var(--ink);font-weight:500}
+.learning-right{display:flex;flex-direction:column;gap:12px}
+.topic-card{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:8px;padding:20px 24px;
+  display:flex;align-items:flex-start;gap:16px;transition:border-color 0.2s;
+}
+.topic-card:hover{border-color:var(--dim)}
+.topic-icon{
+  width:36px;height:36px;border-radius:6px;
+  background:rgba(212,255,71,0.08);border:1px solid rgba(212,255,71,0.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;
+}
+.topic-name{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.topic-desc{font-size:13px;color:var(--muted);line-height:1.5}
+.mindset-hero{
+  font-family:var(--serif);font-size:clamp(36px,5vw,72px);
+  font-weight:400;line-height:1.05;letter-spacing:-0.025em;margin-bottom:64px;max-width:900px;
+}
+.mindset-hero em{font-style:italic;color:var(--muted)}
+.mindset-hero mark{background:transparent;color:var(--accent)}
+.mindset-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.mindset-col h4{
+  font-size:11px;font-family:var(--mono);letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:20px;
+}
+.mindset-col p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:14px}
+.mindset-col p strong{color:var(--ink);font-weight:500}
+.vision-banner{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:16px;padding:64px 56px;position:relative;overflow:hidden;
+}
+.vision-bg-num{
+  position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  font-family:var(--sans);font-weight:800;font-size:240px;
+  color:transparent;-webkit-text-stroke:1px var(--dim);
+  pointer-events:none;user-select:none;line-height:1;opacity:0.4;
+}
+.vision-content{position:relative;z-index:1}
+.vision-tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:24px;
+}
+.vision-quote{
+  font-family:var(--serif);font-size:clamp(30px,4vw,52px);
+  font-weight:400;line-height:1.1;letter-spacing:-0.02em;
+  margin-bottom:40px;max-width:680px;
+}
+.vision-quote em{font-style:italic;color:var(--muted)}
+.vision-body{
+  display:grid;grid-template-columns:1fr 1fr;gap:36px;
+  border-top:1px solid var(--line);padding-top:40px;
+}
+.vision-item p{font-size:15px;color:var(--muted);line-height:1.75}
+.vision-item p strong{color:var(--ink);font-weight:500}
+footer{
+  padding:52px 48px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+}
+.footer-name{font-family:var(--serif);font-size:20px;display:flex;align-items:center;gap:12px}
+.footer-accent{color:var(--accent);font-style:italic}
+.footer-meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.06em}
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.reveal.visible{opacity:1;transform:none}
+.delay-1{transition-delay:0.1s}
+.delay-2{transition-delay:0.2s}
+.delay-3{transition-delay:0.3s}
+.delay-4{transition-delay:0.4s}
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-links{gap:16px}
+  .nav-links a{font-size:10px}
+  #hero{padding:0 24px 52px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-right{align-items:flex-start}
+  .hero-desc{text-align:left}
+  section{padding:72px 24px}
+  .about-grid,.learning-grid,.mindset-cols,.vision-body{grid-template-columns:1fr;gap:40px}
+  .exp-item{grid-template-columns:48px 1fr;grid-template-rows:auto auto}
+  .exp-right{grid-column:2;padding-left:0;padding-top:20px}
+  .project-grid{grid-template-columns:1fr}
+  .project-card.full{grid-column:span 1}
+  .vision-banner{padding:40px 28px}
+  footer{padding:40px 24px}
+  .hero-bg-text{display:none}
+}
+@media(max-width:540px){
+  h1{font-size:48px}
+  .big-num{font-size:36px}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <span class="nav-logo">Facundo S. A.</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#mindset">Mindset</a></li>
+    <li><a href="#vision">Vision</a></li>
+  </ul>
+  <div class="nav-dot"></div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-text">FACUNDO</div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag reveal">
+        <span class="dot"></span>
+        Buenos Aires — Currently building
+      </div>
+      <h1 class="reveal delay-1">
+        Facundo<br/>
+        <span>Suñe</span><br/>
+        Aimaretti.
+      </h1>
+      <a href="#about" class="hero-cta reveal delay-2">
+        See the work <span class="hero-cta-arrow">→</span>
+      </a>
+    </div>
+    <div class="hero-right reveal delay-2">
+      <p class="hero-desc">
+        I'm building my path in <strong>business, finance, and entrepreneurship.</strong>
+        I'm not there yet — but I'm already in motion.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-label">Countries visited</span>
+          <span class="hero-stat-val">21</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">Years of sport</span>
+          <span class="hero-stat-val">6+</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">Current age</span>
+          <span class="hero-stat-val">18</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">Ventures attempted</span>
+          <span class="hero-stat-val">3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Entrepreneur</span><span class="marquee-sep">—</span>
+    <span>Finance</span><span class="marquee-sep">—</span>
+    <span>Athlete</span><span class="marquee-sep">—</span>
+    <span>18 years old</span><span class="marquee-sep">—</span>
+    <span>In motion</span><span class="marquee-sep">—</span>
+    <span>Business builder</span><span class="marquee-sep">—</span>
+    <span>Entrepreneur</span><span class="marquee-sep">—</span>
+    <span>Finance</span><span class="marquee-sep">—</span>
+    <span>Athlete</span><span class="marquee-sep">—</span>
+    <span>18 years old</span><span class="marquee-sep">—</span>
+    <span>In motion</span><span class="marquee-sep">—</span>
+    <span>Business builder</span><span class="marquee-sep">—</span>
+    <span>Entrepreneur</span><span class="marquee-sep">—</span>
+    <span>Finance</span><span class="marquee-sep">—</span>
+    <span>Athlete</span><span class="marquee-sep">—</span>
+    <span>18 years old</span><span class="marquee-sep">—</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="s-label reveal"><span class="s-num">01</span> About me</div>
+  <div class="about-grid">
+    <div class="about-left">
+      <h2 class="about-title reveal">Not<br/><em>from</em><br/>one place.</h2>
+      <div class="about-body">
+        <p class="reveal delay-1">I've moved between islands, countries, and school systems more times than I can count. <strong>Mallorca, then Menorca, now Argentina.</strong> Each move meant starting over — new school, new people, sometimes a new language. Learned Catalan from scratch at one point. You adapt or you fall behind.</p>
+        <p class="reveal delay-2">By 18 I'd traveled through <strong>21 countries.</strong> That kind of exposure changes how you see problems. Things that feel like walls are usually just unfamiliar doors.</p>
+        <p class="reveal delay-3">I don't learn well from textbooks alone. I learn by doing things, making mistakes in real time, and adjusting. That's been true in sport, in business attempts, and in life.</p>
+      </div>
+      <div class="about-pills reveal delay-4">
+        <span class="pill">Mallorca → Menorca → Argentina</span>
+        <span class="pill">Catalan from zero</span>
+        <span class="pill">3 school systems</span>
+        <span class="pill">Learns by doing</span>
+      </div>
+    </div>
+    <div class="about-visual reveal delay-2">
+      <div class="map-box">
+        <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="dots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.5" r="1" fill="#3A3A37"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="400" fill="url(#dots)"/>
+          <ellipse cx="400" cy="200" rx="340" ry="160" fill="#1C1C1A" opacity="0.6"/>
+          <ellipse cx="130" cy="180" rx="80" ry="90" fill="#1C1C1A" opacity="0.7"/>
+          <ellipse cx="650" cy="210" rx="70" ry="80" fill="#1C1C1A" opacity="0.7"/>
+          <ellipse cx="400" cy="290" rx="60" ry="50" fill="#1C1C1A" opacity="0.7"/>
+        </svg>
+        <div class="location-pin" style="top:36%;left:47%">
+          <div class="pin-dot"></div>
+          <div class="pin-label">Mallorca / Menorca</div>
+        </div>
+        <div class="location-pin" style="top:62%;left:30%">
+          <div class="pin-dot" style="background:var(--accent2);box-shadow:0 0 0 4px rgba(255,107,53,0.2)"></div>
+          <div class="pin-label pin-label-orange">Buenos Aires</div>
+        </div>
+      </div>
+      <div class="big-number-row">
+        <div class="big-num-cell">
+          <div class="big-num">21</div>
+          <div class="big-num-label">Countries by 18</div>
+        </div>
+        <div class="big-num-cell">
+          <div class="big-num">3</div>
+          <div class="big-num-label">School systems</div>
+        </div>
+        <div class="big-num-cell">
+          <div class="big-num">1</div>
+          <div class="big-num-label">Language from zero</div>
+        </div>
+        <div class="big-num-cell">
+          <div class="big-num" style="color:var(--accent)">∞</div>
+          <div class="big-num-label">Still moving</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="s-label reveal"><span class="s-num">02</span> Experience</div>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-idx">01</div>
+      <div class="exp-left">
+        <div class="exp-role">Consultant</div>
+        <div class="exp-org">Inmunotech — Canadian network marketing</div>
+        <div class="exp-tag-row">
+          <span class="exp-tag highlight">Sales</span>
+          <span class="exp-tag highlight">Communication</span>
+          <span class="exp-tag">Business</span>
+        </div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-body">
+          <p>My first real exposure to sales and business — not from a course, from actual conversations with actual people. Learned how to communicate value, handle rejection without it being personal, and how fast the gap between theory and practice shows up.</p>
+          <p>Underneath the noise: the ability to understand what motivates people, to <strong>listen well</strong>, and to explain why something matters. Those skills transfer anywhere.</p>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-idx">02</div>
+      <div class="exp-left">
+        <div class="exp-role">Competitive Athlete</div>
+        <div class="exp-org">Club Marítimo de Mahón — Spanish Olympic Sprint Cup</div>
+        <div class="exp-tag-row">
+          <span class="exp-tag highlight">Canoe Sprint</span>
+          <span class="exp-tag highlight">A Final qualifier</span>
+          <span class="exp-tag">6 years</span>
+        </div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-body">
+          <p><strong>Four hours a day, six days a week.</strong> I qualified for the A Final at the Spanish Olympic Sprint Cup. That doesn't happen by accident — it happens through repetition and showing up when you don't feel like it.</p>
+          <p>The water gives you honest feedback immediately. No shortcut, no trick. You either put in the sessions or the results tell you. That kind of honesty is something I try to carry into everything else.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="s-label reveal"><span class="s-num">03</span> Projects &amp; ideas</div>
+  <p class="projects-intro reveal">Not everything here worked. Some didn't launch.<br/>Some launched and failed. Listed anyway — the attempt matters.</p>
+  <div class="project-grid reveal">
+    <div class="project-card">
+      <div class="project-card-accent"></div>
+      <div class="project-status-badge badge-learned"><span class="badge-dot"></span>Not executed</div>
+      <div class="project-name">Multi-Website Checkout Platform</div>
+      <div class="project-body">
+        <p>One cart across Amazon, eBay, AliExpress, and other stores. Check out once. Track one shipment. The friction of switching between sites is unnecessary — I thought the concept had real legs.</p>
+        <p>I didn't build it. At the time I didn't have the resources, and I wasn't sure enough in myself to push through uncertainty. <strong>Doubt kills more ideas than bad plans do.</strong></p>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-accent"></div>
+      <div class="project-status-badge badge-learned"><span class="badge-dot"></span>Didn't scale</div>
+      <div class="project-name">Shopify E-commerce Store</div>
+      <div class="project-body">
+        <p>Built an online store from scratch. Picked products, set up the backend, figured out how the platform works. It didn't succeed commercially.</p>
+        <p><strong>But I now understand product selection, storefront logic, and online selling mechanics</strong> in a way that would've taken months to learn otherwise. Glad I did it.</p>
+      </div>
+    </div>
+    <div class="project-card full wip">
+      <div class="project-card-accent"></div>
+      <div class="project-status-badge badge-wip"><span class="badge-dot"></span>In progress</div>
+      <div class="project-name">YouTube Automation Channel</div>
+      <div class="project-body" style="max-width:560px">
+        <p>Early stage. Learning how content systems work, how to build channels that don't rely on one person's face constantly on camera, and how to stay consistent when there's nothing to show yet.</p>
+        <p>The point right now is to <strong>learn the system and keep moving.</strong> Not to launch something perfect — to understand the mechanics by doing them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="learning">
+  <div class="s-label reveal"><span class="s-num">04</span> What I'm learning</div>
+  <div class="learning-grid">
+    <div class="learning-left">
+      <div class="learning-title reveal">Teaching<br/><em>myself</em><br/>the basics.</div>
+      <p class="reveal delay-1">Self-learning trading and financial markets — not from a get-rich angle, but from genuine curiosity about <strong>how capital moves, how risk is priced, and how decisions get made under uncertainty.</strong></p>
+      <p class="reveal delay-2">Markets are a strange mirror. They reward patience and punish impulsiveness in ways that have nothing to do with intelligence. That's a useful lesson beyond finance.</p>
+    </div>
+    <div class="learning-right">
+      <div class="topic-card reveal delay-1">
+        <div class="topic-icon">📈</div>
+        <div>
+          <div class="topic-name">Trading &amp; markets</div>
+          <div class="topic-desc">How price moves, how risk is priced. Self-study, real charts, no shortcuts.</div>
+        </div>
+      </div>
+      <div class="topic-card reveal delay-2">
+        <div class="topic-icon">🏗️</div>
+        <div>
+          <div class="topic-name">Business models</div>
+          <div class="topic-desc">What makes one model durable and another fragile. Studying by building and failing.</div>
+        </div>
+      </div>
+      <div class="topic-card reveal delay-3">
+        <div class="topic-icon">⚖️</div>
+        <div>
+          <div class="topic-name">Risk &amp; decision-making</div>
+          <div class="topic-desc">Long-term thinking over short-term wins. Understanding asymmetry.</div>
+        </div>
+      </div>
+      <div class="topic-card reveal delay-4">
+        <div class="topic-icon">📦</div>
+        <div>
+          <div class="topic-name">Content &amp; automation</div>
+          <div class="topic-desc">How systems scale. Building without being the bottleneck.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mindset">
+  <div class="s-label reveal"><span class="s-num">05</span> Mindset</div>
+  <div class="mindset-hero reveal">
+    I've had ideas I didn't act on.<br/>
+    <em>That's changing.</em><br/>
+    Action over <mark>perfection.</mark>
+  </div>
+  <div class="mindset-cols">
+    <div class="mindset-col reveal">
+      <h4>The honest part</h4>
+      <p>I've started things and stopped. Some of that was circumstance — but a lot of it was <strong>fear dressed up as "I'm not ready yet."</strong> Trying to be honest about that instead of pretending it didn't happen.</p>
+      <p>Readiness is mostly a myth. A way of postponing the part that's actually uncomfortable. What matters is whether you're moving, not whether you feel prepared.</p>
+    </div>
+    <div class="mindset-col reveal delay-2">
+      <h4>What I'm working on</h4>
+      <p>Stop waiting for conditions to be perfect. A rough attempt that teaches you something is worth more than a perfect plan that stays in a notebook.</p>
+      <p><strong>I want to build a life that doesn't look like the default.</strong> Not because the default is wrong — but because I've seen enough to know there are more options than most people act on.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="s-label reveal"><span class="s-num">06</span> Vision</div>
+  <div class="vision-banner reveal">
+    <div class="vision-bg-num">06</div>
+    <div class="vision-content">
+      <div class="vision-tag">Where I'm going</div>
+      <div class="vision-quote">The goal isn't to be impressive.<br/><em>It's to be free.</em></div>
+      <div class="vision-body">
+        <div class="vision-item">
+          <p>Financial independence — not as an abstract goal, but as something concrete. I want to build businesses that work, make investments that compound, and create enough freedom that I'm <strong>choosing how I spend my time</strong> rather than selling it.</p>
+        </div>
+        <div class="vision-item">
+          <p>I think about the future in terms of options. More options — to move, to build something new, to support people I care about. One day I want to support a family without worrying whether I can. <strong>That's not glamorous. It's just honest.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Facundo <span class="footer-accent">Suñe Aimaretti</span></span>
+  <span class="footer-meta">Buenos Aires, Argentina &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; In motion</span>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+(function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('a,button,.hero-stat,.project-card,.exp-item,.topic-card,.pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2.5)';cursor.style.background='rgba(212,255,71,0.5)';ring.style.borderColor='rgba(212,255,71,0.6)'});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';cursor.style.background='var(--accent)';ring.style.borderColor='rgba(212,255,71,0.35)'});
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function animCount(el,target,suffix){
+  let startTime=null,duration=1400;
+  const step=ts=>{
+    if(!startTime)startTime=ts;
+    const prog=Math.min((ts-startTime)/duration,1);
+    const ease=1-Math.pow(1-prog,3);
+    el.textContent=Math.round(ease*target)+suffix;
+    if(prog<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const statsObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.hero-stat-val').forEach(v=>{
+        const raw=v.textContent;
+        const n=parseInt(raw);
+        if(!isNaN(n))animCount(v,n,raw.replace(String(n),''));
+      });
+      statsObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+const heroStats=document.querySelector('.hero-stats');
+if(heroStats)statsObs.observe(heroStats);
+</script>
+</body>
+</html>
